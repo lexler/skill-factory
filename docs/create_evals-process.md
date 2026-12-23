@@ -12,7 +12,20 @@ This process covers two types of evaluation:
 
 ## Prerequisites
 
+Install the repository prerequisites listed in the [README](../README.md#prerequisites).
+
 Run `./update-docs` to fetch the latest skill-creator infrastructure. The eval scripts, grader agents, and HTML viewer all live in `docs/knowledge/anthropic-skill-creator/`.
+
+On Linux, install the tools the commands below call (Ubuntu package names):
+
+```bash
+sudo apt install python-is-python3 lsof curl
+```
+
+- `python-is-python3` provides the bare `python` the commands use. Without root, create a virtual environment with `uv venv` and activate it before you start the agent. Activating it from inside the agent does not last: each agent command runs in a fresh shell.
+- `lsof` lets the viewer replace an older instance on the same port, and the stop command in step 6 needs it. Without it, a relaunched viewer silently moves to a random port and the old one keeps running.
+- `curl` checks whether the viewer is still running (step 6).
+- Optional, desktop only: `xdg-utils` provides `xdg-open`, the Linux counterpart of `open` in step 8.
 
 ## Steps
 
@@ -244,7 +257,7 @@ Save the eval set to the workspace as a JSON array — this exact shape is what 
 
 1. Read the template at `docs/knowledge/anthropic-skill-creator/assets/eval_review.html`
 2. Replace `__EVAL_DATA_PLACEHOLDER__` with the JSON array (unquoted — it's a JS assignment), `__SKILL_NAME_PLACEHOLDER__` and `__SKILL_DESCRIPTION_PLACEHOLDER__` with the skill's name and current description
-3. Write to `playground/eval_review_{skill-name}.html` and `open` it
+3. Write to `playground/eval_review_{skill-name}.html` and `open` it (`xdg-open` on Linux). Without a desktop, give the user the file path instead
 4. The user edits queries, toggles should-trigger, adds/removes, then clicks "Export Eval Set" — the file lands in `~/Downloads/eval_set.json` (grab the most recent if there are duplicates like `eval_set (1).json`)
 
 **Run optimization**: The optimization loop splits queries 60% train / 40% held-out test, evaluates the current description (3 runs per query), proposes improvements using extended thinking, and iterates up to 5 times:
