@@ -17,6 +17,10 @@ This keeps context lean while making rich knowledge available on demand.
 - Skills are model-invoked (Claude applies them when relevant based on the frontmatter and then relevant links in SKILL.md). 
 - Slash commands are user-invoked (`/command`).
 
+## Prerequisites
+
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) runs `./update-docs` and the scripts in `scripts/`.
+
 ## Quick Start
 
 1. Open this folder in Claude Code
